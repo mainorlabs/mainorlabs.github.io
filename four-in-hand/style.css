@@ -1,0 +1,12 @@
+:root{color-scheme:dark;--table:#1b2140;--panel:#262e57;--line:#3a4479;--ink:#f2eefc;--muted:#a6add6;--gold:#f2c14e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--table);color:var(--ink);font:18px/1.6 "Figtree","Helvetica Neue",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 20px 64px}
+h1{font-family:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;font-weight:800;font-size:34px;letter-spacing:-.02em;margin:0 0 4px}
+h2{font-family:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;font-weight:700;font-size:23px;margin:36px 0 8px}
+.date{color:var(--muted);margin:0 0 24px}
+.box{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;margin:20px 0}
+a{color:var(--gold)}
+ul{padding-left:22px}li{margin-bottom:6px}
+nav{color:var(--muted);margin-bottom:28px}nav a{color:var(--muted)}
+.todo{background:#5a3b00;color:#ffd98a;padding:1px 6px;border-radius:6px}
