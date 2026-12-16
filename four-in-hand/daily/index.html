@@ -312,13 +312,21 @@ body{background-image:var(--tpat,none),radial-gradient(120% 70% at 50% 35%, var(
 .srs,.pk .pks{font-size:var(--f13);font-weight:600;color:var(--muted)}
 .cnt{font-family:var(--display);font-weight:800;font-size:calc(17px*var(--k));font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
 .bar.thin{display:block;height:calc(6px*var(--k));margin:calc(4px*var(--k)) 0 calc(2px*var(--k));width:100%}
+.mbar{position:relative;display:flex;gap:calc(5px*var(--k));align-items:center;height:calc(22px*var(--k));margin:calc(2px*var(--k)) 0 0}
+.mbar .sg{position:relative;height:calc(9px*var(--k));border-radius:calc(99px*var(--k));background:rgba(0,0,0,.32);overflow:hidden;box-sizing:border-box}
+.mbar .sg i{position:absolute;left:0;top:0;bottom:0;background:var(--green)}.mbar .sg i.gd{background:var(--gold)}
+.shero .mbar{margin:calc(8px*var(--k)) 0 calc(2px*var(--k));height:calc(26px*var(--k))}.shero .mbar .sg{height:calc(11px*var(--k))}.shero .snx{font-size:var(--f14);font-weight:700;color:var(--smu);margin-top:calc(4px*var(--k))}
 .setr>span.cnt{flex:none}
 .fan3{position:relative;display:block;flex:none}
 .fan3 i{position:absolute;display:grid;place-items:center;font-style:normal;font-weight:800;line-height:1;box-shadow:0 calc(3px*var(--k)) calc(8px*var(--k)) rgba(0,0,0,.5);background-size:100% 100%!important;border:calc(1px*var(--k)) solid rgba(255,255,255,.25)}
 .fan3 i .eb{position:absolute;top:calc(-7px*var(--k));left:calc(-7px*var(--k));width:calc(20px*var(--k));height:calc(20px*var(--k));box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}
 /* Packs screen: each set's row wears its reward background, the fan on the left */
 .srow.st{position:relative;flex-direction:row!important;align-items:center;gap:calc(12px*var(--k));border:calc(2px*var(--k)) solid;color:#fff}
-.srow.st>.eb{position:absolute;top:calc(-9px*var(--k));left:calc(-9px*var(--k));width:calc(26px*var(--k));height:calc(26px*var(--k));z-index:2;box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}
+/* The set star sits inside its card's corner, never over the edge (Jesse 2026-12-15: hung over the edge it was cut off where a
+   list scrolls, e.g. Home's level list, which has calc(2px*var(--k)) at the sides). */
+.srow.st>.eb,.shero>.eb,.sscr>.eb{position:absolute;top:calc(5px*var(--k));left:calc(5px*var(--k));width:calc(22px*var(--k));height:calc(22px*var(--k));z-index:2;box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}
+.srow.st>.eb~.fan3,.sscr>.eb~.fan3{transform:translate(calc(4px*var(--k)),calc(9px*var(--k)))}.shero>.eb~.fan3{transform:translateY(calc(6px*var(--k)))}.shero,.sscr{position:relative}
+.eb.gs{background:var(--gold)}
 .srow.st .fan3{width:calc(112px*var(--k));height:calc(84px*var(--k))}.srow.st .fan3 i{top:calc(12px*var(--k));width:calc(44px*var(--k));height:calc(58px*var(--k));border-radius:calc(8px*var(--k));font-size:calc(26px*var(--k))}
 .srow.st .fan3 i:nth-child(1){left:calc(4px*var(--k));transform:rotate(-14deg)}.srow.st .fan3 i:nth-child(2){left:calc(33px*var(--k));top:calc(8px*var(--k))}.srow.st .fan3 i:nth-child(3){left:calc(62px*var(--k));transform:rotate(14deg)}
 .srow.st .stx{flex:1;min-width:0;display:flex;flex-direction:column;gap:calc(3px*var(--k))}
@@ -376,24 +384,21 @@ body{background-image:var(--tpat,none),radial-gradient(120% 70% at 50% 35%, var(
 .ttabs{flex:none;display:flex;gap:calc(4px*var(--k));padding:calc(4px*var(--k));border-radius:calc(14px*var(--k));border:calc(1.5px*var(--k)) solid var(--line);background:var(--table-2)}
 .ttabs button{flex:1;min-width:0;height:calc(44px*var(--k));border-radius:calc(10px*var(--k));border:none;background:transparent;font-weight:700;font-size:var(--f14);color:var(--muted);padding:0 calc(2px*var(--k))}
 .ttabs button.on{background:var(--gold);color:#3a2a00}
-#tgrid{flex:1;min-height:0;overflow-y:auto;padding:calc(14px*var(--k)) calc(8px*var(--k)) calc(24px*var(--k));-webkit-overflow-scrolling:touch}
+/* Side room calc(12px*var(--k)): the corner badges hang calc(7px*var(--k)) out of a card and the gold star's ring calc(2.5px*var(--k)) more (Jesse 2026-12-15: cut off at calc(8px*var(--k))). */
+#tgrid{flex:1;min-height:0;overflow-y:auto;padding:calc(14px*var(--k)) calc(12px*var(--k)) calc(24px*var(--k));-webkit-overflow-scrolling:touch}
 /* Corner badges hang calc(9px*var(--k)) outside a card (star or padlock top left, Plus padlock top right), so the gap between columns
    must be wider than two overhangs (calc(18px*var(--k))) or neighbours' badges overlap (Jesse, 2026-12-13). */
-.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(12px*var(--k)) calc(24px*var(--k))}.cgrid.two{grid-template-columns:repeat(2,1fr)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(12px*var(--k)) calc(20px*var(--k))}.cgrid.two{grid-template-columns:repeat(2,1fr)}
 .ch{position:relative;display:flex;flex-direction:column;align-items:center;gap:calc(6px*var(--k));padding:calc(10px*var(--k)) calc(6px*var(--k)) calc(9px*var(--k));border-radius:calc(14px*var(--k));border:calc(2px*var(--k)) solid var(--line);background:var(--table-2);min-height:calc(44px*var(--k));color:var(--ink)}
 .ch.on{border-color:var(--gold);box-shadow:0 0 0 calc(2px*var(--k)) var(--gold)}
-.ch .tk{position:absolute;top:calc(-9px*var(--k));right:calc(-9px*var(--k));width:calc(24px*var(--k));height:calc(24px*var(--k));border-radius:50%;background:var(--gold);color:#3a2a00;font-weight:900;font-size:var(--f14);display:grid;place-items:center;z-index:2}
-#tnote{display:flex;align-items:center;gap:calc(8px*var(--k));min-height:calc(20px*var(--k));margin:calc(2px*var(--k)) calc(4px*var(--k)) calc(10px*var(--k));font-size:var(--f13);color:var(--muted);line-height:1.3}#tnote:empty{display:none}#tnote b{color:var(--ink)}
+.ch .tk{position:absolute;top:calc(-7px*var(--k));right:calc(-7px*var(--k));width:calc(24px*var(--k));height:calc(24px*var(--k));border-radius:50%;background:var(--gold);color:#3a2a00;font-weight:900;font-size:var(--f14);display:grid;place-items:center;z-index:2}
+#tnote{flex:1;min-width:0;display:flex;align-items:center;gap:calc(8px*var(--k));min-height:calc(20px*var(--k));margin:0;font-size:var(--f13);color:var(--muted);line-height:1.3}#tnote:empty{display:none}#tnote b{color:var(--ink)}
 #tnote .eb{position:static;flex:none;width:calc(20px*var(--k));height:calc(20px*var(--k))}
-/* The gold version switch under the line above the grid (tile face and tile back tabs) */
-#tgold:empty{display:none}#tgold{margin:calc(-4px*var(--k)) calc(4px*var(--k)) calc(10px*var(--k))}
-#tgold .grow{display:flex;align-items:center;gap:calc(10px*var(--k));width:100%;min-height:calc(48px*var(--k));box-sizing:border-box;padding:calc(4px*var(--k)) calc(6px*var(--k)) calc(4px*var(--k)) calc(12px*var(--k));border:calc(1.5px*var(--k)) solid var(--gold);border-radius:calc(14px*var(--k));background:rgba(201,150,31,.10);color:var(--ink);font:inherit;text-align:left}
-#tgold .grow.lk{border-style:dashed;border-color:var(--line);background:transparent}
-#tgold .grow .gt{flex:1;font-size:var(--f15);font-weight:700}#tgold .grow .gt i{display:block;font-style:normal;font-size:var(--f13);font-weight:600;color:var(--muted)}
-#tgold .gdot{flex:none;width:calc(22px*var(--k));height:calc(22px*var(--k));border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#e4b440 55%,#a3761a)}
-#tgold .grow.lk .gdot{filter:grayscale(1);opacity:.5}#tgold .grow .lb{position:static;flex:none}
-#tgold .tgl{width:calc(64px*var(--k));height:calc(44px*var(--k));border-radius:calc(22px*var(--k));border:none;background:transparent;padding:0;flex:none;position:relative}
-#tgold .tgl[aria-checked=true]::before{background:var(--gold)}
+/* The line above the grid: shown only when it has something to say (how a piece was earned, gold on or off, the gold tip). */
+.tline{display:flex;align-items:center;gap:calc(10px*var(--k));margin:0 calc(4px*var(--k)) calc(-6px*var(--k));min-height:calc(40px*var(--k))}.tline:has(#tnote:empty){display:none}
+/* The chosen piece's star is its gold button (Jesse "253-6", 2026-12-15): a gold ring while the gold version is off,
+   the set's flat gold star (setStar()) while it is on; no extra row, nothing over the card. */
+.ch .eb.gx{box-shadow:0 0 0 calc(2.5px*var(--k)) var(--gold),0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}.ch .eb.gx.gs{box-shadow:0 0 0 calc(2px*var(--k)) #fff,0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}
 /* The sheet for a piece still to earn: a fan of three tiles in it, how to earn it, how far along, and the way there */
 .lkp{display:flex;justify-content:center;margin:calc(4px*var(--k)) 0 calc(10px*var(--k))}.lkp .fan{position:relative;width:calc(132px*var(--k));height:calc(88px*var(--k));border-radius:calc(12px*var(--k))}
 .lkp .fan.tb{border:calc(1px*var(--k)) solid rgba(255,255,255,.18)}
@@ -402,7 +407,7 @@ body{background-image:var(--tpat,none),radial-gradient(120% 70% at 50% 35%, var(
 .lkk{text-align:center;font-size:var(--f14);font-weight:700;color:var(--muted);margin:0 0 calc(8px*var(--k))}
 .lkh{font-size:var(--f16);margin:0 0 calc(10px*var(--k))}.lkh b{color:var(--ink)}
 .lkn{display:flex;align-items:center;gap:calc(10px*var(--k));font-size:var(--f14);font-weight:700;color:var(--muted);margin:0 0 calc(12px*var(--k))}.lkn .bar{flex:1}
-.ch .eb,.ch .lb{position:absolute;top:calc(-9px*var(--k));left:calc(-9px*var(--k));z-index:2;width:calc(26px*var(--k));height:calc(26px*var(--k));border-radius:50%;display:grid;place-items:center;box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}
+.ch .eb,.ch .lb{position:absolute;top:calc(-7px*var(--k));left:calc(-7px*var(--k));z-index:2;width:calc(26px*var(--k));height:calc(26px*var(--k));border-radius:50%;display:grid;place-items:center;box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}
 .eb{background:var(--green);border-radius:50%;display:grid;place-items:center}.eb svg{width:70%;height:70%}
 .ch .lb{background:var(--table-2);border:calc(1.5px*var(--k)) solid var(--line);color:var(--muted)}.ch .lb svg{width:calc(11px*var(--k));height:calc(13px*var(--k))}
 .ch .ebar{position:absolute;left:18%;bottom:calc(4px*var(--k));width:64%;height:calc(3px*var(--k));border-radius:calc(99px*var(--k));background:var(--line);overflow:hidden}.ch .ebar i{display:block;height:100%;background:var(--gold);border-radius:calc(99px*var(--k))}
@@ -417,7 +422,7 @@ body{background-image:var(--tpat,none),radial-gradient(120% 70% at 50% 35%, var(
 #packsBtn{position:relative}#packsBtn .newtag{position:absolute;top:calc(5px*var(--k));right:calc(6px*var(--k));margin:0}
 .ptag{display:inline-flex;align-items:center;gap:calc(3px*var(--k));font-size:var(--f11);font-weight:800;letter-spacing:.04em;line-height:1;color:#3a2a00;background:var(--gold);border-radius:calc(999px*var(--k));padding:calc(4px*var(--k)) calc(7px*var(--k));margin-left:calc(8px*var(--k));vertical-align:calc(3px*var(--k));white-space:nowrap}
 .ptag svg{width:calc(9px*var(--k));height:calc(10px*var(--k));flex:none}
-.ch .ptag{position:absolute;top:calc(-9px*var(--k));right:calc(-9px*var(--k));z-index:2;margin:0;width:calc(26px*var(--k));height:calc(26px*var(--k));padding:0;justify-content:center;border-radius:50%;box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}.ch .ptag svg{width:calc(12px*var(--k));height:calc(14px*var(--k))}
+.ch .ptag{position:absolute;top:calc(-7px*var(--k));right:calc(-7px*var(--k));z-index:2;margin:0;width:calc(26px*var(--k));height:calc(26px*var(--k));padding:0;justify-content:center;border-radius:50%;box-shadow:0 calc(1px*var(--k)) calc(3px*var(--k)) rgba(0,0,0,.45)}.ch .ptag svg{width:calc(12px*var(--k));height:calc(14px*var(--k))}
 /* Themes cards wear the gold padlock alone, top right; rows with room keep padlock + PLUS (Jesse, 2026-12-12, "87a"). */
 .vh{position:absolute;width:calc(1px*var(--k));height:calc(1px*var(--k));overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lk .ptag{display:flex;margin:calc(2px*var(--k)) auto 0;width:max-content}
@@ -467,6 +472,7 @@ html.light .found .nm span,html.light .found .chip.empty{color:var(--d)!importan
 /* Settings gear beside My play and How to play */
 .icon-btn.gear{display:grid;place-items:center;padding:0}.icon-btn.gear svg{width:calc(22px*var(--k));height:calc(22px*var(--k))}
 #home header{gap:calc(8px*var(--k))}#home header h1{font-size:calc(25px*var(--k));white-space:nowrap;min-width:0;letter-spacing:-.02em}#home .mine{padding:0 calc(12px*var(--k))}
+.sheet p.chres{margin:calc(-4px*var(--k)) 0 calc(10px*var(--k));padding:calc(10px*var(--k)) calc(12px*var(--k));border-radius:calc(12px*var(--k));background:rgba(0,0,0,.22);font-weight:800;color:#fff}.sheet p.chres.won{background:rgba(201,150,31,.22);border:calc(1.5px*var(--k)) solid var(--gold)}
 /* Daily deal cleared today: same look as a cleared level */
 .hbtn button.dm{background:var(--green);border-color:var(--green);color:#fff}
 .hbtn button.dm.m2{border:calc(3px*var(--k)) solid var(--bronze)}.hbtn button.dm.m3{border:calc(3px*var(--k)) solid var(--silver)}.hbtn button.dm.m4{border:calc(3px*var(--k)) solid var(--gold)}
@@ -587,8 +593,7 @@ body.web #app header .ttl{padding-left:calc(6px*var(--k))}
   <header><button class="back" id="tbackBtn" aria-label="Back to levels">&#8249;</button><div class="ttl"><h1>Themes</h1></div></header>
   <div class="ptable" id="ptable" aria-hidden="true"></div>
   <div class="ttabs" id="ttabs" role="tablist"><button role="tab" data-t="theme">Themes</button><button role="tab" data-t="table">Background</button><button role="tab" data-t="face">Tile face</button><button role="tab" data-t="back">Tile back</button></div>
-  <div id="tnote" role="status"></div>
-  <div id="tgold"></div>
+  <div class="tline"><div id="tnote" role="status"></div></div>
   <div id="tgrid"></div>
 </div>
 
@@ -716,7 +721,12 @@ const PKS=[];
 // the year headings planned for about 20 sets will read it. All four sets came with 1.2.
 const SETS=[{id:'classic',name:'Classic',mo:'2026-12',look:{table:'baize',face:'linen',back:'laurel'}},{id:'harbour',name:'Harbour',mo:'2026-12',look:{table:'harbour',face:'sail',back:'compass'}},
   {id:'orchard',name:'Orchard',mo:'2026-12',look:{table:'orchard',face:'blossom',back:'trellis'}},{id:'christmas',name:'Evergreen',mo:'2026-12',isNew:1,look:{table:'silentnight',face:'snowdrift',back:'xmaseve'}}];
-const PK=[];SETS.forEach((S,j)=>PKS.forEach(B=>{const ix=(B.cut||[])[j]||(j?[]:B.levels.map((_,k)=>k));if(ix.length)PK.push({id:B.id,name:B.name,steps:B.steps,hideSuits:B.hideSuits,ix,levels:ix.map(k=>B.levels[k]),set:j});}));
+/* Sets of 55 (Jesse "247", 2026-12-15: "trying to gold 10 grandmaster levels is too much"): each set shows the first 5 of
+   its 10 Grandmaster levels, one at each step 16 to 20, so the ramp is whole. The other 5 stay stored (all), never
+   renumbered, so medals on them are kept and they can come back; a level cleared there still counts toward the 20 and 40
+   rewards, so nobody loses a piece. Rewards: any 20, any 40, all 55, all 55 at gold. */
+const SHOWN={summit:5};
+const PK=[];SETS.forEach((S,j)=>PKS.forEach(B=>{const all=(B.cut||[])[j]||(j?[]:B.levels.map((_,k)=>k)),ix=all.slice(0,SHOWN[B.id]||all.length);if(ix.length)PK.push({id:B.id,name:B.name,steps:B.steps,hideSuits:B.hideSuits,ix,all,levels:ix.map(k=>B.levels[k]),set:j});}));
 // Medals of pack P by its own level numbers (0 to 9), read from the stored band.
 function pD(P){const D=save.packs[P.id]||{},o={};P.ix.forEach((k,i)=>{if(D[k])o[i]=D[k];});return o;}
 const pkey=(P,i)=>'P'+P.id+':'+P.ix[i];
@@ -1100,8 +1110,8 @@ function allEarn(){const o=[];EARNED.forEach(([k,L,w])=>L.forEach(x=>{if(x.earn&
 const goldOn=(x,on)=>{const gx=on?GOLD(x):null;return gx&&has(gx)?gx:x;};
 /* Earned pieces (1.2, Jesse 2026-12-13, "120a" "121a"; set rule "167a"). earn is a code:
    's30', 's70': story levels 1 to 30, 1 to 70 cleared; 'story': all story levels cleared; 'gold': all at gold.
-   '<set>:20', '<set>:40': that many of the set's 60 levels cleared, any of them, so a player who plays only the hard
-   ones still earns; '<set>:all': all 60; '<set>:gold': all 60 at gold. Any medal counts, hints and undo too. The
+   '<set>:20', '<set>:40': that many of the set's 55 levels cleared, any of them, so a player who plays only the hard
+   ones still earns; '<set>:all': all 55 (was 60 until 2026-12-15); '<set>:gold': all 55 at gold. Any medal counts, hints and undo too. The
    numbers are the old 2, 4 and 6 packs of 10, so everyone who held a piece under packs still holds it (2 packs
    finished is 20 levels cleared). Earned is read from the save each
    time, so nothing expires. Before packs of 10 the Classic pieces came from any 2, 4 and 5 finished packs of 25: whoever
@@ -1112,13 +1122,14 @@ function storyAll(){return storyTo(NL);}
 function storyGold(){for(let k=0;k<NL;k++)if(save.done[k]!==4)return false;return true;}
 function oldPacks(){return PKS.filter(B=>{const D=save.packs[B.id]||{};for(let k=0;k<25&&k<B.levels.length;k++)if(!D[k])return false;return true;}).length;}
 // A set's levels: fin cleared, gold at gold, n in all (60), m the count of each best medal.
-function setStat(j){const ks=PK.map((P,k)=>P.set===j?k:-1).filter(k=>k>=0);let fin=0,gold=0,n=0;const m=[0,0,0,0,0];
-  ks.forEach(k=>{const P=PK[k],D=pD(P);P.levels.forEach((_,i)=>{n++;if(D[i]){fin++;m[D[i]]++;}if(D[i]===4)gold++;});});return {fin,gold,n,m};}
+// fx: cleared counting the stored levels no longer shown (the 5 Grandmaster levels set aside), for the 20 and 40 rewards.
+function setStat(j){const ks=PK.map((P,k)=>P.set===j?k:-1).filter(k=>k>=0);let fin=0,gold=0,n=0,fx=0;const m=[0,0,0,0,0];
+  ks.forEach(k=>{const P=PK[k],D=pD(P),S=save.packs[P.id]||{};P.levels.forEach((_,i)=>{n++;if(D[i]){fin++;m[D[i]]++;}if(D[i]===4)gold++;});P.all.forEach(q=>{if(S[q])fx++;});});return {fin,gold,n,m,fx};}
 function earnParts(x){const c=String(x.earn),m=c.split(':');if(m.length<2)return null;const j=SETS.findIndex(S=>S.id===m[0]);return j<0?null:{j,q:m[1]};}
 function earnNeed(x){const e=earnParts(x);if(!e)return 0;const n=setStat(e.j).n;return e.q==='all'||e.q==='gold'?n:+e.q;}
 function earnHave(x){const c=x.earn;if(c==='gold'){let n=0;for(let k=0;k<NL;k++)if(save.done[k]===4)n++;return n;}
   if(c==='story'||c==='s30'||c==='s70'){const to=c==='story'?NL:+c.slice(1);let n=0;for(let k=0;k<to;k++)if(save.done[k])n++;return n;}
-  const e=earnParts(x);if(!e)return 0;const st=setStat(e.j);return e.q==='gold'?st.gold:st.fin;}
+  const e=earnParts(x);if(!e)return 0;const st=setStat(e.j);return e.q==='gold'?st.gold:e.q==='all'?st.fin:st.fx;}
 function earnOf(x){const c=x.earn;return c==='gold'||c==='story'?NL:c==='s30'||c==='s70'?+c.slice(1):earnNeed(x);}
 function has(x){if(!x)return false;const c=x.earn;if(!c)return true;
   if(c==='gold')return storyGold();if(c==='story'||c==='s30'||c==='s70')return earnHave(x)>=earnOf(x);
@@ -1210,7 +1221,7 @@ function liveTable(){const u=Math.round(27*K),gap=Math.round(8*K),w=2*u-3,W=5*w+
   return '<div class="ptin" style="width:'+W+'px;height:'+(w+Math.round(1.25*u)+Math.round(6*K))+'px">'+h+'</div>';}
 function lockLine(txt){return '<span class="lck"><svg viewBox="0 0 12 14" aria-hidden="true"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>'+txt+'</span>';}
 const plusTag='<span class="ptag">'+PLUSMARK.match(/<svg.*<\/svg>/)[0]+'<span class="vh">Plus</span></span>';
-function themesScreen(tab){if(tab)themeTab=tab;g=null;closeSheet();show('themes');$('confetti').style.display='none';renderThemes();$('tgrid').scrollTop=0;}
+function themesScreen(tab){if(tab)themeTab=tab;g=null;gtipT={};closeSheet();show('themes');$('confetti').style.display='none';renderThemes();$('tgrid').scrollTop=0;}
 function renderThemes(){
   const l=curLook(),th=themeOf(l),T=byId(TABLES,l.table),F0=byId(FACES,l.face),B0=byId(BACKS,l.back),F=goldOn(F0,l.gf),B=goldOn(B0,l.gb),top=$('tgrid').scrollTop;
   $('ptable').innerHTML=liveTable();
@@ -1219,9 +1230,15 @@ function renderThemes(){
   // Earned and locked pieces keep the size of every other card (Jesse, 2026-12-13): a small star badge marks a piece the
   // player earned, a padlock badge and a thin bar mark one still to earn; how it is earned is said in the one line above
   // the grid when the piece is tapped, not under every card.
+  // The chosen tile face or back with a gold version: its star is the gold button (Jesse "253-6"); a second tap on the
+  // chosen card switches gold, a gold version still to earn opens how to earn it.
+  const gk=themeTab==='face'||themeTab==='back'?themeTab:'',gb0=gk==='face'?F0:gk==='back'?B0:null,gx=gb0?GOLD(gb0):null,gOn=!!(gk==='face'?l.gf:l.gb),gHas=!!gx&&has(gx);
+  const gStar=()=>EARNB.replace('class="eb"','class="eb gx'+(gOn?' gs':'')+'"'),
+    gAttr=()=>!gx?'':gHas?' data-g="1"':' data-gl="'+gx.id+'"',
+    gLab=()=>!gx?'':gHas?', gold version '+(gOn?'on':'off')+', tap again to switch':', gold version to earn, '+earnLeft(gx);
   const card=(k,x,on,inner,lockTxt,plus,label,ern,frac)=>lockTxt
     ?'<button class="ch lock" data-lk="'+k+'" data-v="'+x.id+'" aria-label="'+label+', locked, '+lockTxt+'">'+LOCKB+inner+'<span class="nm">'+x.name+'</span><span class="ebar"><i style="width:'+Math.round(100*(frac||0))+'%"></i></span></button>'
-    :'<button class="ch'+(on?' on':'')+(ern?' ern':'')+'" data-k="'+k+'" data-v="'+x.id+'"'+(ern?' data-e="'+ern+'"':'')+' aria-pressed="'+on+'" aria-label="'+label+(ern?', earned':'')+'">'+(on?tick:'')+(ern?EARNB:'')+inner+'<span class="nm">'+x.name+'</span>'+(plus?plusTag:'')+'</button>';
+    :(g1=>'<button class="ch'+(on?' on':'')+(ern?' ern':'')+'" data-k="'+k+'" data-v="'+x.id+'"'+(ern?' data-e="'+ern+'"':'')+(g1?gAttr():'')+' aria-pressed="'+on+'" aria-label="'+label+(ern?', earned':'')+(g1?gLab():'')+'">'+(on?tick:'')+(g1&&gHas?gStar():ern?EARNB:'')+inner+'<span class="nm">'+x.name+'</span>'+(plus?plusTag:'')+'</button>')(on&&k===gk&&!!gx);
   const ernOf=x=>x&&x.earn&&has(x)?x.id:'',fr=x=>x?earnFrac(x):0;
   const partPlus=(k,id)=>!PLUS.owned&&!lookFree(Object.assign({},l,{[k]:id}));
   let h='';
@@ -1239,19 +1256,23 @@ function renderThemes(){
     h='<div class="cgrid">'+FACES.map(x=>x.old&&x.id!==F0.id?'':card('face',x,x.id===F0.id,'<span class="ptin one" style="'+lookVars(T,x.id===F0.id?F:x,B)+';width:'+(2*u-3)+'px;height:'+(2*u+2)+'px">'+tileHtml('face','7',0,u,0,0)+'</span>',has(x)?'':earnLeft(x),partPlus('face',x.id),x.name+' tile face',ernOf(x),fr(x))).join('')+'</div>';}
   else{const u=Math.round(25*K);
     h='<div class="cgrid">'+BACKS.map(x=>x.old&&x.id!==B0.id?'':card('back',x,x.id===B0.id,'<span class="ptin one" style="'+lookVars(T,F,x.id===B0.id?B:x)+';width:'+(2*u-3)+'px;height:'+(2*u+2)+'px">'+tileHtml('back','',0,u,0,0)+'</span>',has(x)?'':earnLeft(x),partPlus('back',x.id),x.name+' tile back',ernOf(x),fr(x))).join('')+'</div>';}
-  const L=themeTab==='table'?TABLES:themeTab==='face'?FACES:themeTab==='back'?BACKS:null,any=L?L.some(x=>x.earn&&!x.old):true;
-  $('tnote').innerHTML=tnoteMsg||(any?EARNB+'<span>Earned by playing. Tap a piece with a star or a lock to see how.</span>':'');tnoteMsg='';
-  $('tgold').innerHTML=goldRow(themeTab==='face'?F0:themeTab==='back'?B0:null,themeTab,themeTab==='face'?l.gf:l.gb);
+    // The line above the grid speaks only when there is something to say: how a tapped piece was earned, gold on or off,
+  // or the tip below. Tip (Jesse 2026-12-15): "Tap the star for the gold ..." the first two times each gold version can be
+  // switched on (per gold version, so every new gold earned gets it), once per visit to the tab (save.gtip, per device).
+  let tip='';
+  if(gHas&&gtipT[themeTab]!=='done'){const c=save.gtip||(save.gtip={});
+    if(gtipT[themeTab]!==gx.id&&(c[gx.id]||0)<2){c[gx.id]=(c[gx.id]||0)+1;persist();gtipT[themeTab]=gx.id;}
+    if(gtipT[themeTab]===gx.id)tip=EARNB.replace('class="eb"','class="eb gs"')+'<span>Tap the star for the gold <b>'+gb0.name+'</b>.</span>';}
+  $('tnote').innerHTML=tnoteMsg||tip;tnoteMsg='';
   $('tgrid').innerHTML=h;$('tgrid').scrollTop=top;}
 /* Gold versions in Themes (Jesse 2026-12-13: "it shouldn't show as a new face but being able to switch the color"): when the
-   chosen tile face or back has a gold version, one row under the line above the grid switches it on and off; the chosen
-   card and the table above show it at once. Not earned yet: the row is dashed with a padlock and opens how to earn it. */
-function goldRow(x,k,on){const gx=GOLD(x);if(!gx)return '';const w=k==='face'?'tile face':'tile back';
-  if(!has(gx))return '<button class="grow lk" data-lk="'+k+'" data-v="'+gx.id+'"><span class="gdot"></span><span class="gt">Gold version<i>'+howEarn(gx)+' · '+earnLeft(gx)+'</i></span>'+LOCKB+'</button>';
-  return '<div class="grow"><span class="gdot"></span><span class="gt">Gold version<i>'+x.name+' · earned</i></span><button class="tgl" data-gold="'+k+'" role="switch" aria-checked="'+!!on+'" aria-label="Gold '+x.name+'"></button></div>';}
+   chosen tile face or back has a gold version, its star switches it on and off (Jesse "253-6", 2026-12-15; was a row with a
+   switch above the grid, "so big", then a slim line). The chosen card and the table above show it at once. */
 function toggleGold(k){const l=Object.assign({},curLook()),f=k==='face'?'gf':'gb';if(l[f])delete l[f];else l[f]=1;
+  const x=byId(k==='face'?FACES:BACKS,l[k]);gtipT[k]='done';
+  if(x)tnoteMsg=EARNB.replace('class="eb"','class="eb'+(l[f]?' gs':'')+'"')+'<span>Gold <b>'+x.name+'</b> '+(l[f]?'on':'off')+'.</span>';
   save.look=l;save.lookT=Date.now();persist();applyLook();renderThemes();}
-let tnoteMsg='';
+let tnoteMsg='',gtipT={};
 const EARNB='<span class="eb" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M10 3.2l2 4.2 4.6.6-3.4 3.1.9 4.5L10 13.4l-4.1 2.2.9-4.5L3.4 8l4.6-.6z" fill="#fff"/></svg></span>';
 const LOCKB='<span class="lb" aria-hidden="true"><svg viewBox="0 0 12 14"><rect x="1" y="6" width="10" height="7.5" rx="1.6" fill="currentColor"/><path d="M3.3 6V4.2a2.7 2.7 0 0 1 5.4 0V6" stroke="currentColor" stroke-width="1.6" fill="none"/></svg></span>';
 function earnNote(id){const x=byId(TABLES,id)||byId(FACES,id)||byId(BACKS,id);if(!x)return;tnoteMsg=EARNB+'<span><b>'+x.name+'</b> is yours: you '+howDone(x)+'.</span>';}
@@ -1296,7 +1317,7 @@ function clockView(){$('app').classList.toggle('noclock',!setOn('clock'));}
 function settingsSheet(){
   const row=(k,name,note)=>'<div class="setrow"><span>'+name+(note?'<i>'+note+'</i>':'')+'</span><button class="tgl" data-a="set1" data-k="'+k+'" role="switch" aria-checked="'+setOn(k)+'" aria-label="'+name+'"></button></div>';
   sheet('<h2>Settings</h2>'+row('clock','Show the clock','Medals still go by time.')+row('setlook','Play each set in its own look','A set’s levels wear its background and tiles.')+row('sound','Sound','')+(inApp()?row('haptic','Haptics','A light tap as tiles move.')+remRows():'')+
-    '<div class="setrow"><span>Larger text<i>Bigger words and numbers on every screen.</i></span><button class="tgl" data-a="big" role="switch" aria-checked="'+bigOn()+'" aria-label="Larger text"></button></div>'+(inApp()?'<button class="setlink" data-link="rate">Rate Four in Hand</button>':'')+(isDev()?'<button class="setlink" data-a="devstory">Test: '+(save.devStory?'put the story back':'finish the story')+'</button><button class="setlink" data-a="devearn">Test: show the earned notice</button><button class="setlink" data-a="devwin">Test: win celebration ('+MED[[4,3,2,1][devWinI%4]]+')</button><button class="setlink" data-a="devstuck">Test: no moves left (undo still there)</button><button class="setlink" data-a="devpack">Test: difficulty cleared, go to the next one</button><button class="setlink" data-a="devspare">Test: hold a spare undo</button>':'')+linksHtml,false,'settings');}
+    '<div class="setrow"><span>Larger text<i>Bigger words and numbers on every screen.</i></span><button class="tgl" data-a="big" role="switch" aria-checked="'+bigOn()+'" aria-label="Larger text"></button></div>'+(inApp()?'<button class="setlink" data-link="rate">Rate Four in Hand</button>':'')+(isDev()?'<button class="setlink" data-a="devstory">Test: '+(save.devStory?'put the story back':'finish the story')+'</button><button class="setlink" data-a="devearn">Test: show the earned notice</button><button class="setlink" data-a="devwin">Test: win celebration ('+MED[[4,3,2,1][devWinI%4]]+')</button><button class="setlink" data-a="devstuck">Test: no moves left (undo still there)</button><button class="setlink" data-a="devpack">Test: difficulty cleared, go to the next one</button><button class="setlink" data-a="devspare">Test: hold a spare undo</button><button class="setlink" data-a="devgold">Test: '+(save.devGold?'put sets and story back':'Classic all cleared, Harbour and story all gold')+'</button><button class="setlink" data-a="devall">Test: '+(save.devAll?'put everything back':'whole story and every set at gold')+'</button>':'')+linksHtml,false,'settings');}
 // Development only (Jesse 12-12: make an approved feature easy to test in Expo): the shell sets dev from __DEV__, true
 // only in Expo Go / Metro and never in a store build, so players never see this line. Each tap cycles face, background, back.
 function isDev(){return !!(window.FourInHandApp&&window.FourInHandApp.dev);}
@@ -1312,6 +1333,22 @@ function devStuck(){for(let t=0;t<300;t++){start('story',Math.min(NL-1,79+t%20),
 // The pack-complete sheet with its button to the next pack (dev only; nothing is saved).
 // Development only: the story finished, to see Home after the story in Expo Go (187a). Levels already cleared keep their
 // medal; the rest get bronze. Tapping again puts the story back as it was.
+// Test line (development only, Jesse 2026-12-15: his Expo save has nothing all gold): Classic every level cleared (green
+// set star, "Go for gold"), Harbour and the story every level at gold (gold set star, the gold buttons in Themes). Tapped
+// again it puts the saved progress back.
+function devGold(){if(save.devGold){save.packs=save.devGold.p;save.done=save.devGold.d;delete save.devGold;}
+  else{save.devGold={p:JSON.parse(JSON.stringify(save.packs||{})),d:JSON.parse(JSON.stringify(save.done||{}))};save.packs=save.packs||{};
+    PK.forEach(P=>{if(P.set!==0&&P.set!==1)return;const S=save.packs[P.id]=save.packs[P.id]||{};(P.all||P.ix).forEach(k=>S[k]=P.set===1?4:Math.max(S[k]||0,2));});
+    for(let i=0;i<NL;i++)save.done[i]=4;}
+  persist();settingsSheet();}
+// Test line (development only, Jesse 2026-12-16: "a way to complete the story and all gold"): every story level and every
+// level of every set, the set-aside Grandmaster levels too, at gold; every gold version earned. Tapped again it puts the saved
+// progress back.
+function devAll(){if(save.devAll){save.packs=save.devAll.p;save.done=save.devAll.d;delete save.devAll;}
+  else{save.devAll={p:JSON.parse(JSON.stringify(save.packs||{})),d:JSON.parse(JSON.stringify(save.done||{}))};save.packs=save.packs||{};
+    PK.forEach(P=>{const S=save.packs[P.id]=save.packs[P.id]||{};(P.all||P.ix).forEach(k=>S[k]=4);});
+    for(let i=0;i<NL;i++)save.done[i]=4;}
+  persist();settingsSheet();}
 function devStory(){if(save.devStory){save.done=save.devStory;delete save.devStory;}else{save.devStory=JSON.parse(JSON.stringify(save.done));for(let i=0;i<NL;i++)save.done[i]=save.done[i]||(i<40?4:2);}persist();home();}
 function devPack(){const k=0,P=PK[k],nk=nextPack(k)>=0?nextPack(k):1,np=PK[nk];curPack=k;
   sheet('<h2>'+SETS[P.set].name+' '+P.name+' cleared</h2><div class="medal"><i class="sw" style="background:var(--gold)"></i>Gold medal</div><p class="stat">6,410 points · 0:59</p><p>All '+P.levels.length+' '+P.name+' levels of the '+SETS[P.set].name+' set cleared. Next up: '+np.name+'.</p><p class="small">A sample sheet. Nothing is saved.</p><div class="acts"><button class="main" data-a="pnextpk" data-p="'+nk+'">'+(packDone(np)?'Continue':'Start')+' '+np.name+'</button><button data-a="devset">Back to Settings</button></div>',true);setTimeout(()=>celebrate(4),0);}
@@ -1385,7 +1422,7 @@ const medsHtml=c=>'<div class="meds"><span><i class="sw" style="background:var(-
 // What the gold card offers (Jesse, 2026-12-12: it follows what was played last). With Plus: the set played last while it
 // has a level left. Once the story is all cleared: the set under way played most recently, else one recommended set
 // (Jesse "180a", 2026-12-13: with Plus and the story finished, that space recommends a new set). Otherwise the story.
-// Returns {pack, i} or null for the story. HSET is the set Home lists (its 60 levels), HREC the set Home recommends.
+// Returns {pack, i} or null for the story. HSET is the set Home lists (its 55 levels), HREC the set Home recommends.
 let HN=null,HSET=-1,HREC=-1,HC=null;
 // The next open level of pack k without a medal, from level 'from' on and round to the start; null when there is none.
 function packNext(k,from){const P=PK[k],D=pD(P),n=P.levels.length,open=j=>j===0||!!D[j-1]||!!D[j];
@@ -1455,7 +1492,7 @@ function home(){newMark();pDiff=-1;
 /* Home's level list belongs to what is being played (Jesse "180a 187a", 2026-12-13; docs/research/2026-12-13-scaling-packs-
    and-home, BRIEF section 6). The top of Home (summary, gold card, buttons) is the same in every case.
    - Playing the story: the story's levels by difficulty, as before.
-   - Playing a set (Plus): one heading row that names the set and opens the Packs page, the set's 60 levels under their
+   - Playing a set (Plus): one heading row that names the set and opens the Packs page, the set's 55 levels under their
      difficulty headings, then "Also yours": the story as one row, a new set not yet opened, and a row to all sets.
    - The story finished: it folds into one row that opens its 100 levels in place (nothing vanishes, and replaying for
      gold stays one tap away). Below it, without Plus, the sets padlocked, newest first, under one sentence (no banner,
@@ -1614,13 +1651,15 @@ function mergeDaily(a,b){const h=mergeHist(dailyHist(a),dailyHist(b)),ks=Object.
   let s=0,prev='';ks.forEach(d=>{const c=prev?(dayGap(prev,d)<=1?s:Math.max(0,s-(dayGap(prev,d)-1))):0;s=Math.max(h[d],c+1);h[d]=s;prev=d;});
   return {last:prev,streak:s,h:trimHist(h)};}
 function mergeHist(a,b){const o=Object.assign({},a);for(const k in b)o[k]=Math.max(o[k]||0,b[k]);return o;}
-// Theme and slider: the most recent change wins (a tie is settled the same way on every device).
+// Theme and slider: the most recent change wins (a tie is settled the same way on every device). The theme carries its
+// two gold switches (gf, gb) with it: until 1.2.x the merge copied only table, face and back, so each start that merged
+// with iCloud put the plain face and back back (Jesse, 2026-12-15: "my gold selections don't stick").
 function newer(a,at,b,bt){at=num(at);bt=num(bt);if(at!==bt)return at>bt?[a,at]:[b,bt];return canon(a)>=canon(b)?[a,at]:[b,bt];}
 function mergeParts(a,b){a=isObj(a)?a:{};b=isObj(b)?b:{};
   const o={v:SYNCV,done:mergeMed(a.done,b.done),packs:mergePacks(a.packs,b.packs),arch:mergeMed(a.arch,b.arch),play:mergePlay(a.play,b.play),daily:mergeDaily(a.daily,b.daily)};
   const e=mergeElo(a.elo,b.elo);if(e)o.elo=e;
   const okLook=l=>isObj(l)&&typeof l.table==='string'&&typeof l.face==='string'&&typeof l.back==='string';
-  if(okLook(a.look)||okLook(b.look)){const [l,t]=!okLook(b.look)?[a.look,a.lookT]:!okLook(a.look)?[b.look,b.lookT]:newer(a.look,a.lookT,b.look,b.lookT);o.look={table:l.table,face:l.face,back:l.back};o.lookT=num(t);}
+  if(okLook(a.look)||okLook(b.look)){const [l,t]=!okLook(b.look)?[a.look,a.lookT]:!okLook(a.look)?[b.look,b.lookT]:newer(a.look,a.lookT,b.look,b.lookT);o.look={table:l.table,face:l.face,back:l.back};if(l.gf===1)o.look.gf=1;if(l.gb===1)o.look.gb=1;o.lookT=num(t);}
   const okFree=f=>Number.isInteger(f)&&f>=1&&f<=20;
   if(okFree(a.free)||okFree(b.free)){const [f,t]=!okFree(b.free)?[a.free,a.freeT]:!okFree(a.free)?[b.free,b.freeT]:newer(a.free,a.freeT,b.free,b.freeT);o.free=f;o.freeT=num(t);}
   return o;}
@@ -1721,10 +1760,10 @@ function nextPack(k){const ks=setPacks(SETS[PK[k].set]),at=ks.indexOf(k);
 function firstOpen(p){const D=pD(p);const i=p.levels.findIndex((_,k)=>!D[k]);return i<0?0:i;}
 function packDone(p){const D=pD(p);return p.levels.filter((_,k)=>D[k]).length;}
 // Packs come in sets (Jesse, 2026-12-10: sets are the direction for all packs). The Packs page lists the sets as rows;
-// a set opens as one list of its 60 levels (packScreen()), its rewards a tap away (setSheet()).
+// a set opens as one list of its 55 levels (packScreen()), its rewards a tap away (setSheet()).
 let curSet=0;
 const setPacks=S=>PK.map((P,k)=>SETS[P.set]===S?k:-1).filter(k=>k>=0);
-// A set's rewards: its earned pieces, in the order they are earned (20, 40, all 60 levels, all at gold).
+// A set's rewards: its earned pieces, in the order they are earned (20, 40, all 55 levels, all at gold).
 function setRewards(j){const o=allEarn().filter(([k,x])=>{const e=earnParts(x);return e&&e.j===j&&!(x.base&&FACES.includes(x.base));});return o.sort((a,b)=>earnRank(a[1])-earnRank(b[1]));}
 /* Reward views (Jesse, 2026-12-13, "148b 149b"). The old swatch put a small face tile and a small back tile in one frame
    whatever the reward was, so half of it was not the reward and all of it was faded. Now each reward is shown alone as a
@@ -1736,24 +1775,43 @@ const rwShort=w=>w.startsWith('gold ')?'Gold '+w.split(' ').pop():w==='backgroun
    The gold back is drawn on the charcoal suit colour: on red its gold lines barely showed and it looked like the plain back. */
 function setPieces(k){const R=setRewards(k);
   return {T:(R.find(r=>r[0]==='table')||[])[1],F:(R.find(r=>r[0]==='face')||[])[1],B:(R.find(r=>r[0]==='back'&&!r[2].startsWith('gold '))||[])[1],G:(R.find(r=>r[2].startsWith('gold '))||[])[1]};}
-function setFan(k){const o=setPieces(k),st=x=>x&&has(x)?EARNB:'';
+// One star for the whole set (Jesse 2026-12-15, "252"): green once all its levels are cleared, gold once all are gold.
+// No stars on the fanned pieces: the set page lists which pieces are held.
+function setStar(k){const s=setStat(k);return s.gold>=s.n?EARNB.replace('class="eb"','class="eb gs"'):s.fin>=s.n?EARNB:'';}
+function setFan(k){const o=setPieces(k),st=()=>'';
   const bk=(x,c,si)=>x?'<i style="background:'+backFor(x,si)+','+c+'">'+st(x)+'</i>':'';const F=o.F;
   return '<span class="fan3" aria-hidden="true">'+bk(o.G,'var(--spades)',1)+bk(o.B,'var(--hearts)',0)+
     (F?'<i style="background:'+faceArt(F)+','+F.f+';color:var(--spades);font-family:'+(F.font||'var(--display)').replace(/"/g,'')+';font-weight:'+(F.w||800)+'">K'+st(F)+'</i>':'')+'</span>';}
 const setBg=k=>{const T=setPieces(k).T||byId(TABLES,'night');return 'background:'+T.t+';border-color:'+T.line+';--smu:'+T.mu;};
 function rwHow(x,n){const e=earnParts(x);return !e?'':e.q==='all'?'All '+n+' levels':e.q==='gold'?'All at gold':'Any '+e.q+' levels';}
 const line=(n,of)=>'<span class="bar thin"><i style="width:'+(of?100*Math.min(n,of)/of:0)+'%"></i></span>';
+/* A set's bar shows the way to each reward (Jesse, 2026-12-15: "more clear about how far I am through to my next reward").
+   Reason: the goal-gradient effect (Kivetz, Urminsky & Zheng 2006, coffee card study): people speed up as a visible goal
+   nears, so the bar is cut at each reward and the line under it names the next one. */
+function setNextR(j){return setRewards(j).find(r=>!has(r[1]));}
+// Jesse "249c" (2026-12-15): the bar in three parts, one per reward (20, 40, 55 levels): a part fills as levels are cleared
+// and levels won at gold fill in gold. All parts the same height, no outline (Jesse "252-1": the outline felt off).
+// The finished set is marked by one star in the corner of its card instead (setStar()), not on the bar.
+function setBar(j){const st=setStat(j),R=setRewards(j).filter(r=>!r[2].startsWith('gold ')),ends=R.map(r=>earnNeed(r[1]));let from=0;
+  const parts=R.map(([k,x,w],q)=>{const to=ends[q],n=to-from,f=Math.max(0,Math.min(n,earnHave(x)-from)),gd=Math.max(0,Math.min(n,st.gold-from)),ok=has(x);
+    const h='<span class="sg'+(ok?' ok':'')+'" style="flex:'+n+'" title="'+rwShort(w)+'"><i style="width:'+(100*f/n)+'%"></i>'+(gd?'<i class="gd" style="width:'+(100*gd/n)+'%"></i>':'')+'</span>';from=to;return h;}).join('');
+  return '<span class="mbar" role="img" aria-label="'+st.fin+' of '+st.n+' levels cleared, '+st.gold+' at gold">'+parts+'</span>';}
+// The line under the bar: what comes next and how far off it is.
+function setNextTxt(j){const r=setNextR(j),st=setStat(j);if(!r)return 'Every reward earned';const [k,x,w]=r;
+  // Every level cleared: the next goal in a few words on one line (Jesse 2026-12-15: "Gold back: 0 of 55 at gold" made no sense and wrapped).
+  if(w.startsWith('gold '))return 'Go for gold: '+st.gold+' of '+st.n;
+  const left=earnNeed(x)-earnHave(x);return left+' level'+(left===1?'':'s')+' to the '+w;}
 // A level's number in its set, 1 to 60, counted through the set's difficulties in order.
 function setNo(k,i){let n=0;for(const j of setPacks(SETS[PK[k].set])){if(j===k)return n+i+1;n+=PK[j].levels.length;}return i+1;}
-/* Sets as one list (Jesse, 2026-12-13, "166a 167a"): a set is 60 levels shown like the story, under its difficulty
+/* Sets as one list (Jesse, 2026-12-13, "166a 167a"): a set is 55 levels shown like the story, under its difficulty
    headings, with no pack pages or waves. The first level of every difficulty is open, so a player can start wherever
-   they like; inside a difficulty each level opens the next. Rewards count levels cleared, out of 60. Storage is
+   they like; inside a difficulty each level opens the next. Rewards count levels cleared, out of 55. Storage is
    unchanged: each difficulty is still one pack of 10 under its stored band (pD(), pkey()). */
 // One set as a row in its reward background with its fan. sub replaces the rewards line (Continue rows say the next level).
 function setRow(k,sub){const S=SETS[k],st=setStat(k),R=setRewards(k),got=R.filter(r=>has(r[1])).length;
-  const tg=(newSet(S)?NEWTAG:'')+(PLUS.owned?'':PLUSMARK),bg=setPieces(k).T;
-  return '<button class="srow st" data-a="set" data-s="'+k+'" style="'+setBg(k)+'">'+(bg&&has(bg)?EARNB:'')+setFan(k)+'<span class="stx"><span class="srh"><span class="srn">'+S.name+'</span><span class="cnt">'+st.fin+'/'+st.n+'</span></span>'+
-    (tg?'<span class="stg">'+tg+'</span>':'')+'<span class="srs">'+(sub||got+' of '+R.length+' rewards')+'</span>'+line(st.fin,st.n)+'</span></button>';}
+  const tg=(newSet(S)?NEWTAG:'')+(PLUS.owned?'':PLUSMARK);
+  return '<button class="srow st" data-a="set" data-s="'+k+'" style="'+setBg(k)+'">'+setStar(k)+setFan(k)+'<span class="stx"><span class="srh"><span class="srn">'+S.name+'</span><span class="cnt">'+st.fin+'/'+st.n+'</span></span>'+
+    (tg?'<span class="stg">'+tg+'</span>':'')+setBar(k)+'<span class="srs">'+(sub||setNextTxt(k))+'</span></span></button>';}
 // Where a set carries on: its next level and difficulty.
 function setLine(j){const r=setNext(j,fitBand());return r?'Level '+setNo(r.pack,r.i)+' · '+PK[r.pack].name:'Set complete';}
 /* Packs page as shelves (Jesse "182a 187a", 2026-12-13; BRIEF section 6, items 8 and 9): Continue (up to three sets under
@@ -1763,7 +1821,7 @@ function packsSheet(){
   const N=setsNewest(),cont=setsUnderWay().slice(0,3),nw=N.filter(j=>newSet(SETS[j])&&!cont.includes(j)),fin=N.filter(j=>setFin(j));
   const rest=N.filter(j=>!cont.includes(j)&&!nw.includes(j)&&!fin.includes(j));
   const shelf=(t,L,f)=>L.length?'<h3 class="shelf">'+t+'</h3>'+L.map(f||(j=>setRow(j))).join(''):'';
-  sheet('<h2>Packs</h2><p class="small">Each set is 60 levels, from Easy to Grandmaster. Start at the first level of any difficulty. Clear levels to earn the set’s rewards.</p>'+
+  sheet('<h2>Packs</h2><p class="small">Each set is 55 levels, from Easy to Grandmaster. Start at the first level of any difficulty. Clear levels to earn the set’s rewards.</p>'+
     shelf('Continue',cont,j=>setRow(j,setLine(j)))+shelf('New',nw)+
     '<h3 class="shelf">By difficulty</h3><div class="dbtns">'+DGROUPS.map((x,b)=>'<button data-a="diff" data-d="'+b+'">'+x[0]+'</button>').join('')+'</div>'+
     shelf(cont.length||nw.length?'More sets':'All sets',rest)+shelf('Finished',fin),false,'packs');}
@@ -1771,9 +1829,9 @@ function packsSheet(){
 function setSheet(k,back){curSet=k;const S=SETS[k],st=setStat(k);
   const rw='<div class="rwl">'+setRewards(k).map(([q,x,w])=>{const ok=has(x),hv=Math.min(earnHave(x),earnOf(x)),nd=earnOf(x),gd=w.startsWith('gold ');
     return '<div class="rwr'+(ok?' ok':'')+'"><span class="dot" aria-hidden="true">'+(ok?'&#10003;':'')+'</span><b>'+rwShort(w)+' <i>'+x.name+(gd?' in gold':'')+'</i></b><span class="cnt">'+(ok?'<i class="tick">&#10003;</i>':hv+'/'+nd)+'</span><span class="rwh">'+(ok?'Earned':rwHow(x,st.n))+line(ok?nd:hv,nd)+'</span></div>';}).join('')+'</div>';
-  sheet('<h2>'+S.name+' rewards</h2><div class="shero" style="'+setBg(k)+'">'+setFan(k)+'<div class="sethd"><span>Levels cleared</span><span class="cnt">'+st.fin+'/'+st.n+'</span></div>'+line(st.fin,st.n)+'</div>'+
+  sheet('<h2>'+S.name+' rewards</h2><div class="shero" style="'+setBg(k)+'">'+setStar(k)+setFan(k)+'<div class="sethd"><span>Levels cleared</span><span class="cnt">'+st.fin+'/'+st.n+'</span></div>'+setBar(k)+'<div class="snx">'+setNextTxt(k)+'</div></div>'+
     rw+'<p class="small">Any level counts, at any difficulty. Any medal counts, and so do hints and the undo. What you earn is yours to keep.</p>',false,'set',back||'close');}
-// A set's 60 levels under their difficulty headings, numbered 1 to 60 (the set screen and Home).
+// A set's 55 levels under their difficulty headings, numbered 1 to 55 (the set screen and Home).
 function setGrid(j){const S=SETS[j],ks=setPacks(S),fy=forYou();let h='',n0=0;
   ks.forEach(q=>{const P=PK[q],D=pD(P),L=P.levels.length,nx=P.levels.findIndex((_,i)=>!D[i]);
     h+='<div class="chap">'+P.name+(q===fy&&nx>=0?'<span class="fy-tag">For you</span>':'')+(P.hideSuits?'<span class="chs">Buried tiles hide their suit</span>':'')+'</div><div class="grid">';
@@ -1788,8 +1846,8 @@ function packScreen(k){const j=PK[k].set,S=SETS[j];curSet=j;curPack=k;pDiff=-1;
   g=null;closeSheet();show('packs');$('confetti').style.display='none';
   const st=setStat(j),R=setRewards(j),got=R.filter(r=>has(r[1])).length,ks=setPacks(S),fy=forYou();
   $('pttl').textContent=S.name+' set';$('psub').textContent='Start at any difficulty';
-  $('psum').innerHTML='<button class="sscr" data-a="setrw" style="'+setBg(j)+'">'+setFan(j)+'<span class="stx"><span class="big">'+(st.fin===st.n?'Set complete':st.fin+' of '+st.n+' levels cleared')+'</span>'+line(st.fin,st.n)+
-    '<span class="srs">'+got+' of '+R.length+' rewards<i aria-hidden="true">&#8250;</i></span></span></button>';
+  $('psum').innerHTML='<button class="sscr" data-a="setrw" style="'+setBg(j)+'">'+setStar(j)+setFan(j)+'<span class="stx"><span class="big">'+(st.fin===st.n?'Set complete':st.fin+' of '+st.n+' levels cleared')+'</span>'+setBar(j)+
+    '<span class="srs">'+setNextTxt(j)+'<i aria-hidden="true">&#8250;</i></span></span></button>';
   const h=setGrid(j);let focus=null;{const P=PK[k],nx=P.levels.findIndex((_,i)=>!pD(P)[i]);focus=[k,nx<0?0:nx];}
   $('ppath').innerHTML=h;
   const cur=focus&&$('ppath').querySelector('[data-pk="'+focus[0]+'"][data-pl="'+focus[1]+'"]');if(cur)$('ppath').scrollTop=Math.max(0,cur.offsetTop-$('ppath').offsetTop-120);}
@@ -2103,19 +2161,19 @@ function win(){
   if(!g)return;setTimeout(cloudApply,0);dealDrop();rsFinish(true);fanfare();haptic('win');
   const clean=!g.assisted,m=medalNow(clean),rk0=rankNow();setTimeout(()=>celebrate(m),0);/* runs once the sheet below is shown */if(g.step){const R=stepRec(g.step),e=Math.round(elapsed());R.w++;R.m[m]++;if(!R.t||e<R.t)R.t=e;if(!g.hints)R.c=(R.c||0)+1;if(g.rk&&!g.hints)rateWin(g.rk,g.undoUsed?.5:1);}
   if(save.loss&&save.loss.key===g.key)save.loss=null;
-  const rk1=rankNow();rankBtn();const spare=m===4&&!save.spare;if(spare){save.spare=1;persist();}
+  g.wm=m;const rk1=rankNow();rankBtn();const spare=m===4&&!save.spare;if(spare){save.spare=1;persist();}
   const me=record(clean,m),top=save.best[g.key][0].id===me.id,t=times(g.lv);
   const why=m===4?'Under '+fmt(t[0])+' with no undo or hint.':m===3?(Math.round(elapsed())<=t[0]?'Gold time, but gold needs no undo and no hint.':'Under '+fmt(t[1])+'. Gold is under '+fmt(t[0])+' with no undo or hint.'):m===2?'Under '+fmt(t[2])+'. Silver is under '+fmt(t[1])+'.':'Level complete. Bronze is under '+fmt(t[2])+'.';
   const stat='<div class="medal"><i class="sw" style="background:'+MCOL[m]+'"></i>'+(m>1?MED[m]+' medal':'Cleared')+'</div><p class="stat">'+me.sc.toLocaleString()+' points · '+fmt(me.t)+'</p><p>'+(top?'<span class="star">New best.</span> ':'')+why+'</p>'+(spare?'<p class="spare">Gold saves you a spare undo for a later deal.</p>':'')+(rk1>rk0?'<div class="rankup">'+rankSym(rk1)+'<span>You reached a higher rank<b>'+RANKS[rk1][0]+'</b></span></div>':'')+'<div class="lbh">Top 5 on this device</div>'+board(g.key,me);
   if(g.mode==='arch'){save.arch[g.ad]=Math.max(save.arch[g.ad]||0,m);persist();rateMaybe(m,rk1>rk0);
     sheet('<h2>Daily deal cleared!</h2>'+stat+'<p>The Daily deal of '+longDate(g.ad)+'.</p><div class="acts"><button class="main" data-a="archive">Back to past dailies</button><button data-a="home">Back to levels</button></div>',true);return;}
   if(g.mode==='daily'&&WEB){save.arch[g.day]=Math.max(save.arch[g.day]||0,m);const sk=streakWin(g.day);persist();webCount('daily-win');
-    sheet('<h2>Daily deal cleared!</h2>'+stat+'<p>Daily streak: '+sk+' day'+(sk===1?'':'s')+'. Everyone gets the same deal each day; a new one comes at midnight.</p>'+webBox('win','Liked it?')+'<div class="acts"><button class="main" data-a="share">Share my result</button><button data-a="again">Play today’s deal again</button></div>',true);return;}
+    sheet('<h2>Daily deal cleared!</h2>'+chResult(m,me.t)+stat+'<p>Daily streak: '+sk+' day'+(sk===1?'':'s')+'. Everyone gets the same deal each day; a new one comes at midnight.</p>'+webBox('win','Liked it?')+'<div class="acts"><button class="main" data-a="share">Challenge a friend</button><button data-a="again">Play today’s deal again</button></div>',true);return;}
   if(g.mode==='daily'){const d=g.day,dl=save.daily;save.arch[d]=Math.max(save.arch[d]||0,m);const sk=streakWin(d);
     // The reminder is mentioned once, here, and never again (1.1). Its time starts at the time of day the player is playing now.
     const r=remState(),ask=inApp()&&!r.on&&!r.seen;if(ask){r.seen=1;const t=new Date(),q=Math.round((t.getHours()*60+t.getMinutes())/15)*15%1440;r.h=Math.floor(q/60);r.m=q%60;}
     persist();remSend();
-    sheet('<h2>Daily deal cleared!</h2>'+stat+'<p>Daily streak: '+sk+' day'+(sk===1?'':'s')+'. Everyone gets the same deal each day.</p><div class="acts"><button class="main" data-a="home">Back to levels</button><button data-a="share">Share my result</button></div>'+
+    sheet('<h2>Daily deal cleared!</h2>'+stat+'<p>Daily streak: '+sk+' day'+(sk===1?'':'s')+'. Everyone gets the same deal each day.</p><div class="acts"><button class="main" data-a="home">Back to levels</button><button data-a="share">Challenge a friend</button></div>'+
       (ask?'<div class="remask" id="remline"><p>Remind me when tomorrow’s deal is ready?</p><div class="acts"><button data-a="remwin">Remind me at '+remTime()+'</button></div></div>':''),true);
     rateMaybe(m,ask||rk1>rk0);return;}
   if(g.mode==='pack'){const c0=earnState(),P=PK[g.pk],S=(save.packs[P.id]=save.packs[P.id]||{}),si=P.ix[g.i],first=!S[si];S[si]=Math.max(S[si]||0,m);persist();const D=pD(P);
@@ -2140,8 +2198,33 @@ function lossCount(){if(g.mode==='free')return 0;const L=save.loss=save.loss&&sa
 // Share today's Daily result as plain text (Jesse's go 2026-12-12, "85a"; coming-back, app audit T2, marketing): the
 // phone's own share sheet in the app, the browser's where it has one, else the clipboard. No score board, no numbers
 // about other players: only this player's medal, time and streak, and the store link.
-function shareText(){const m=save.arch[g.day]||1,t=g.tEnd&&g.t0?Math.round((g.tEnd-g.t0)/1000):Math.round(elapsed()),sk=streakNow();
-  return 'Four in Hand, Daily deal '+longDate(g.day)+'\n'+(m>1?MED[m]+' medal':'Cleared')+' in '+fmt(t)+(sk>1?' · '+sk+'-day streak':'')+'\n'+(WEB?WEB.page:'https://apps.apple.com/app/id6844854321');}
+/* Share as a challenge (Jesse, 2026-12-15: "challenges the person when you press share to try to beat your time ... and
+   medal"). Prior art: Wordle's shared result (a small spoiler-free brag about the same puzzle everyone has that day) and
+   head-to-head "play with a friend" links (Wordle Duel, Puzzlit). So the message is written to the friend, names the
+   medal and the time, says it is the same deal, and links to the free web Daily with the challenge in the address
+   (?c=day-seconds-medal): the friend plays the same tiles at once, sees the time to beat, and is told on winning whether
+   they beat it, with their own Challenge button to send back. No names or other personal details go in the link. */
+const MEMO=['','✅','\u{1F949}','\u{1F948}','\u{1F947}'];
+// Jesse "248a" (2026-12-15): one line per medal. Gold asks to beat the time; silver points at the gold still to get; bronze
+// asks for better; a plain clear invites and never says "beat" (people share and answer more when the result is framed
+// kindly: Huber et al., CHI 2017, n=6,011, 0.7% to 2.0%). Gold leaves out "no undo, no hint" (his ask).
+const SHL=['','I cleared today’s Four in Hand deal in %t. It took some thinking!','Bronze on today’s Four in Hand deal in %t.','Silver on today’s Four in Hand deal in %t.','Gold on today’s Four in Hand deal in %t.'],
+  SHQ=['','Same tiles for you today. Want to try?','Same tiles for you today. Can you do better?','Gold is still up for grabs. Can you get it?','Same tiles for you today. Can you beat my time?'];
+function shareText(){const m=g.wm||save.arch[g.day]||1,t=g.tEnd&&g.t0?Math.round((g.tEnd-g.t0)/1000):Math.round(elapsed()),sk=streakNow();
+  const page=WEB?WEB.page:'https://mainorlabs.github.io/four-in-hand/daily/';
+  return MEMO[m]+' '+SHL[m].replace('%t',fmt(t))+(sk>1?' '+sk+' days in a row.':'')+'\n'+SHQ[m]+'\n'+page+'?c='+g.day+'-'+t+'-'+m;}
+// A challenge in the web page's address, when it is well formed: {day, t seconds, m medal 1 to 4}.
+function chRead(){try{const c=new URLSearchParams(location.search).get('c'),x=c&&c.match(/^(\d{4}-\d{2}-\d{2})-(\d{1,5})-([1-4])$/);return x?{day:x[1],t:+x[2],m:+x[3]}:null;}catch(e){return null;}}
+const chMed=c=>(c.m>1?MED[c.m].toLowerCase()+' in ':'')+fmt(c.t);
+// The challenge as the friend first sees it, in place of How to play.
+function chSheet(c){const today=c.day===dayStr();webCount(today?'challenge-open':'challenge-old');
+  const T=['','Want to try today’s deal?','Can you do better?','Can you get gold?','Can you beat '+fmt(c.t)+'?'][c.m],w=c.m>1?' with '+(c.m===4?'a gold medal':MED[c.m].toLowerCase())+' in ':' in ';
+  sheet(today?'<h2>'+T+'</h2><div class="medal"><i class="sw" style="background:'+MCOL[c.m]+'"></i>'+(c.m>1?MED[c.m]+' medal':'Cleared')+' · '+fmt(c.t)+'</div><p>A friend '+(c.m>1?'won':'cleared')+' today’s Four in Hand deal'+w+fmt(c.t)+'.'+(c.m===3?' Gold is still up for grabs.':'')+' You get the same tiles. The clock starts on your first tap.</p><div class="acts"><button class="main" data-a="close">'+(c.m>1?'Take the challenge':'Play the same deal')+'</button><button data-a="help">How to play</button></div>'
+    :'<h2>A new deal today</h2><p>That challenge was the deal of '+longDate(c.day)+'. Today everyone has a new one: win it and send your own challenge back.</p><div class="acts"><button class="main" data-a="close">Play today’s deal</button><button data-a="help">How to play</button></div>',true);}
+// On the friend's win sheet: medal first, then time.
+function chResult(m,t){const c=WEB&&WEB.ch;if(!c||c.day!==g.day)return '';
+  const won=m>c.m||(m===c.m&&t<c.t),tie=m===c.m&&t===c.t;if(won)webCount('challenge-won');
+  return '<p class="chres'+(won?' won':'')+'">'+(won?'You beat your friend’s '+chMed(c)+'!':tie?'A tie with your friend at '+fmt(c.t)+'.':'Your friend still leads with '+chMed(c)+'. Play again to beat it.')+'</p>';}
 function shareResult(){const text=shareText();if(WEB)webCount('daily-share');
   if(inApp()){window.ReactNativeWebView.postMessage(JSON.stringify({type:'share',text}));return;}
   if(navigator.share){navigator.share({text}).catch(()=>{});return;}
@@ -2173,15 +2256,15 @@ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');const
   else if(a==='play')start('story',+b.dataset.l);else if(a==='next')start('story',g.i+1);
   else if(a==='again')again();else if(a==='home'){if(WEB)start('daily');else home();}
   else if(a==='free'){persist();if((save.free||5)>15&&!PLUS.owned){plusSheet();return;}start('free',save.free||5);}else if(a==='freeSheet')freeSheet();else if(a==='mine')mySheet();
-  else if(a==='share')shareResult();else if(a==='devearn')devEarn();else if(a==='devwin')devWin();else if(a==='devstuck')devStuck();else if(a==='devpack')devPack();else if(a==='devstory')devStory();else if(a==='devspare')devSpare();else if(a==='devset')settingsSheet();else if(a==='plus')plusSheet();else if(a==='buy')buyPlus();else if(a==='restore')restorePlus();
+  else if(a==='share')shareResult();else if(a==='devearn')devEarn();else if(a==='devwin')devWin();else if(a==='devstuck')devStuck();else if(a==='devpack')devPack();else if(a==='devstory')devStory();else if(a==='devspare')devSpare();else if(a==='devgold')devGold();else if(a==='devall')devAll();else if(a==='devset')settingsSheet();else if(a==='plus')plusSheet();else if(a==='buy')buyPlus();else if(a==='restore')restorePlus();
   else if(a==='archive')archSheet();else if(a==='am')archSheet(b.dataset.m);
   else if(a==='arch'){if(b.dataset.d===dayStr())start('daily');else start('arch',b.dataset.d);}
   else if(a==='looks')themesScreen('theme');else if(a==='set1')toggleSet(b.dataset.k);else if(a==='big')toggleBig();else if(a==='rem')remToggle();else if(a==='remwin')remAsk('win');else if(a==='remsys'){if(inApp())window.ReactNativeWebView.postMessage(JSON.stringify({type:'reminder',op:'settings'}));}else if(a==='packs')packsSheet();else if(a==='set')setScreen(+b.dataset.s);else if(a==='diff')diffScreen(+b.dataset.d);else if(a==='pack'){if(PLUS.owned)packScreen(+b.dataset.p);else plusSheet();}
   else if(a==='pplay')start('pack',+b.dataset.l);else if(a==='pnext')start('pack',g.i+1);else if(a==='pnextpk'){curPack=+b.dataset.p;start('pack',firstOpen(PK[curPack]));}else if(a==='packback')packBack(g.pk);else if(a==='lk')pickLook(b.dataset.k,b.dataset.v);});
 $('mineBtn').onclick=()=>mySheet();rankBtn();$('archBtn').onclick=()=>archSheet();$('packsBtn').onclick=packsSheet;$('ppath').addEventListener('click',e=>{const n=e.target.closest('.node');if(n&&!n.disabled){if(!PLUS.owned){plusSheet();return;}curPack=+n.dataset.pk;packLevelSheet(+n.dataset.pl);}});$('psum').addEventListener('click',e=>{if(e.target.closest('[data-a="setrw"]'))setSheet(curSet);});$('looksBtn').onclick=()=>themesScreen('theme');$('tbackBtn').onclick=home;
 $('ttabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){themeTab=b.dataset.t;renderThemes();$('tgrid').scrollTop=0;}});
-$('tgrid').addEventListener('click',e=>{const b=e.target.closest('.ch[data-k]');if(b){if(b.dataset.e)earnNote(b.dataset.e);pickLook(b.dataset.k,b.dataset.v);if(tnoteMsg)renderThemes();}const l=e.target.closest('.ch[data-lk]');if(l)lockedPiece(l.dataset.lk,l.dataset.v);});
-$('tgold').addEventListener('click',e=>{const t=e.target.closest('[data-gold]');if(t){toggleGold(t.dataset.gold);return;}const l=e.target.closest('[data-lk]');if(l)lockedPiece(l.dataset.lk,l.dataset.v);});$('plusBtn').onclick=plusSheet;$('setBtn').onclick=settingsSheet;clockView();remSend();
+$('tgrid').addEventListener('click',e=>{const b=e.target.closest('.ch[data-k]');if(b){if(b.dataset.g){toggleGold(b.dataset.k);return;}if(b.dataset.gl){lockedPiece(b.dataset.k,b.dataset.gl);return;}if(b.dataset.e)earnNote(b.dataset.e);pickLook(b.dataset.k,b.dataset.v);if(tnoteMsg)renderThemes();}const l=e.target.closest('.ch[data-lk]');if(l)lockedPiece(l.dataset.lk,l.dataset.v);});
+$('plusBtn').onclick=plusSheet;$('setBtn').onclick=settingsSheet;clockView();remSend();
 addEventListener('resize',()=>{scaleUI();applyLook();if(g){prevFree=new Set();render();}});
 
 bigView();home();
@@ -2191,11 +2274,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(g){pre
 // address (a copy elsewhere shows a link back instead): a light guard against lifted copies, not a lock (brief A15).
 function webInit(){document.body.classList.add('web');const b=$('getBtn');b.href=WEB.store;b.setAttribute('aria-label','Download on the App Store');b.innerHTML='<img src="'+WEB.badge+'" alt="Download on the App Store">';
   if(WEB.hosts.indexOf(location.hostname)<0){document.querySelectorAll('.screen').forEach(e=>e.style.visibility='hidden');sheet('<h2>Four in Hand</h2><p>Today’s Daily deal is free to play at <a href="'+WEB.page+'">'+WEB.page.replace(/^https:\/\//,'')+'</a>.</p>'+webBox('copy'),true);return false;}
-  WEB.ok=1;webCount('daily-open');start('daily');
+  WEB.ok=1;WEB.ch=chRead();webCount('daily-open');start('daily');
   // The first tap of a deal counts once a day per device, so "players" means people who actually played, not visits.
   $('board').addEventListener('click',()=>{if(g&&g.t0){try{const k=KEY+'.webplay';if(localStorage.getItem(k)!==g.day){localStorage.setItem(k,g.day);webCount('daily-play');}}catch(e){}}});return true;}
 let seenHelp=false;try{seenHelp=localStorage.getItem(KEY+'.seen');localStorage.setItem(KEY+'.seen','1');}catch(e){}
-if(!seenHelp&&(!WEB||WEB.ok))help();
+if(WEB&&WEB.ok&&WEB.ch)chSheet(WEB.ch);else if(!seenHelp&&(!WEB||WEB.ok))help();
 </script>
 </body>
 </html>
