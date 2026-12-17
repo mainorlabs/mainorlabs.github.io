@@ -4,19 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Four in Hand: a calm tile solitaire for iPhone and iPad</title>
-<meta name="description" content="Four in Hand is a calm tile solitaire for iPhone and iPad. Four suits, a hand that holds four, a new Daily deal every day. Free, no ads, works offline. It can also be played with an ordinary deck of cards.">
+<meta name="description" content="Four in Hand is a calm tile solitaire for iPhone and iPad. 100 free levels, a new Daily deal every day, tile art and Themes to earn, and your progress kept in iCloud. Free to download, no ads.">
 <meta name="apple-itunes-app" content="app-id=6844854321, affiliate-data=pt=129542377&amp;ct=web-banner&amp;mt=8">
+<meta property="og:title" content="Four in Hand: a calm tile solitaire">
+<meta property="og:description" content="100 free levels, a new Daily deal every day, and tile art to earn. For iPhone and iPad.">
+<meta property="og:image" content="https://mainorlabs.github.io/four-in-hand/shot-harb.jpg">
+<meta property="og:url" content="https://mainorlabs.github.io/four-in-hand/">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="style.css">
 <style>
 .top{display:flex;gap:18px;align-items:center;margin-bottom:8px}
 .top img{width:84px;height:84px;border-radius:19px}
-.get{display:inline-block;margin:8px 0 4px}.get img{height:54px;width:auto;display:block}
-.play{display:inline-block;background:var(--gold);color:#1b2140;font-weight:700;text-decoration:none;padding:14px 26px;border-radius:14px;font-size:20px;margin:8px 0 4px}
-.shots{display:flex;gap:16px;margin:28px 0}
-.shots img{width:50%;height:auto;border-radius:22px;border:1.5px solid var(--line)}
+.lead{font-size:20px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:14px 0 4px}
+.get{display:inline-block}.get img{height:54px;width:auto;display:block}
+.play{display:inline-block;background:var(--gold);color:#1b2140;font-weight:700;text-decoration:none;padding:13px 24px;border-radius:14px;font-size:19px}
+.shots{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:26px -20px 6px;padding:4px 20px 14px;scroll-padding-inline:20px;-webkit-overflow-scrolling:touch}
+.shots figure{flex:0 0 220px;margin:0;scroll-snap-align:start}
+.shots img{width:220px;height:auto;aspect-ratio:390/844;border-radius:20px;border:1.5px solid var(--line);display:block}
+.shots figcaption{color:var(--muted);font-size:15px;line-height:1.35;margin-top:8px}
+.hint{color:var(--muted);font-size:15px;margin:0}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0}
+.feat div{background:var(--panel);border:1.5px solid var(--line);border-radius:16px;padding:14px 18px}
+.feat h3{font-family:"Bricolage Grotesque","Avenir Next",system-ui,sans-serif;font-size:19px;margin:0 0 4px}
+.feat p{margin:0;font-size:17px}
+@media (max-width:560px){.feat{grid-template-columns:1fr}}
+.plus{border:2px solid var(--gold)}
+.plus .promise{color:var(--gold);font-weight:700;font-size:20px;margin:0 0 4px}
 ol{padding-left:24px}ol li{margin-bottom:8px}
 .small{color:var(--muted);font-size:16px}
+@media (min-width:760px){.shots{flex-wrap:wrap;overflow:visible;margin:26px 0 6px;padding:4px 0 0;justify-content:space-between;row-gap:22px}.shots figure{flex-basis:210px}.shots img{width:210px}.hint{display:none}}
 </style>
 </head>
 <body>
@@ -29,28 +46,56 @@ ol{padding-left:24px}ol li{margin-bottom:8px}
 </div>
 </div>
 
-<p>Four suits, each built from the Ace upward. Take any open tile. If it is next in its suit it goes home; if not, it waits in your hand. The hand holds four, always four. That one small rule is the whole game, and it takes a minute to learn.</p>
+<p class="lead">Four suits, each built from the Ace upward. Take any open tile: if it is next in its suit it goes home, if not it waits in your hand. The hand holds four, always four. One small rule, a minute to learn, and puzzles that keep you thinking.</p>
 
-<p><a class="get" data-c="page-app-tap" href="https://apps.apple.com/app/apple-store/id6844854321?pt=129542377&amp;ct=web-page&amp;mt=8"><img src="app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a><br>
-<span class="small">Free. No ads. Works offline. The app collects no personal data.</span></p>
+<div class="cta">
+<a class="get" data-c="page-app-tap" href="https://apps.apple.com/app/apple-store/id6844854321?pt=129542377&amp;ct=web-page&amp;mt=8"><img src="app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a>
+<a class="play" data-c="page-daily-tap" href="daily/">Play today’s Daily deal</a>
+</div>
+<p class="small">Free to download. No ads. Works offline. The Daily deal plays free in your browser, nothing to install.</p>
 
-<p><a class="play" data-c="page-daily-tap" href="daily/">Play today’s Daily deal</a><br>
-<span class="small">Free in your browser, nothing to install. The same deal everyone gets in the app today.</span></p>
+<div class="shots" aria-label="Screens from the app">
+<figure><img src="shot-play.jpg" alt="A story level in play: a stack of tiles, four suit piles and a hand of two" width="390" height="844" loading="lazy"><figcaption>Big, clear tiles. The clock counts up and can be hidden.</figcaption></figure>
+<figure><img src="shot-harb.jpg" alt="A Harbour set level, played on its own sea-blue background with lighthouse tile backs" width="390" height="844" loading="lazy"><figcaption>Each set is played in its own look. This is Harbour.</figcaption></figure>
+<figure><img src="shot-ever.jpg" alt="An Evergreen set level on a snowy night background with fir tree tile backs" width="390" height="844" loading="lazy"><figcaption>Evergreen, the newest set, on a quiet winter night.</figcaption></figure>
+<figure><img src="shot-set0.jpg" alt="The Classic set page: a finished set with its earned tile pieces and 55 levels under difficulty headings" width="390" height="844" loading="lazy"><figcaption>Finish a set and its tile art is yours to keep.</figcaption></figure>
+<figure><img src="shot-themes.jpg" alt="The Themes screen showing tile backs, earned ones marked with a green star" width="390" height="844" loading="lazy"><figcaption>Themes: pick your background, tile face and tile back.</figcaption></figure>
+<figure><img src="shot-home.jpg" alt="The home screen with Continue, Daily deal, Play a deal and the levels by difficulty" width="390" height="844" loading="lazy"><figcaption>Pick up where you left off, on any of your devices.</figcaption></figure>
+</div>
+<p class="hint">Swipe for more screens.</p>
 
-<div class="shots">
-<img src="play.png" alt="A deal in progress: a stack of tiles, four suit piles and a hand of four" width="420" height="909">
-<img src="home.png" alt="The home screen with Continue, Daily deal and Play a deal" width="420" height="909">
+<h2>Free to play, no ads</h2>
+<div class="feat">
+<div><h3>100 story levels</h3><p>From Easy through Medium and Hard to Expert. They start gentle and grow into real puzzles, and every one can be beaten.</p></div>
+<div><h3>A Daily deal</h3><p>The same deal for everyone, new every day. Win it, keep your streak, and challenge a friend to beat your time.</p></div>
+<div><h3>Play a deal</h3><p>Choose a difficulty and play fresh deals at it, as often as you like.</p></div>
+<div><h3>Medals at your own pace</h3><p>Bronze, silver and gold for those who chase a time. No countdown clock, no pop-ups, nothing pushing you.</p></div>
 </div>
 
-<h2>What is in it</h2>
+<h2>Tile art to earn</h2>
+<p>The story gives you a new background at level 30, a tile face at level 70 and the Storybook tile back at level 100. Each set in Plus has its own background, tile face and tile back, all earned by playing, never sold: Harbour’s Delft lighthouse, Orchard’s apple on a twig, Evergreen’s fir tree. Clear every level of a set at gold and its tile back and face come in gold. What you earn is yours for good.</p>
+
+<h2>Themes</h2>
+<p>Choose your background, tile face and tile back in Themes, mix and match, or use a ready theme. The suit colours never change, so the tiles always read the same: hearts red, spades charcoal, clubs green, diamonds blue.</p>
+
+<h2>A rank that grows with you</h2>
+<p>As you play, a badge by My play rises from Beginner through Novice, Skilled, Expert and Master to Grandmaster. It shows the highest rank you have reached and is never taken away.</p>
+
+<h2>Your progress on every device</h2>
+<p>Signed in to iCloud? Your levels, medals, rank, streak and theme follow you between your iPhone and iPad, and come back if you reinstall. No account to make. Nothing is sent to us.</p>
+
+<h2>Four in Hand Plus</h2>
+<div class="box plus">
+<p class="promise">Buy once. Yours for good.</p>
+<p>Every level pack we add is included. No subscription.</p>
 <ul>
-<li><strong>100 story levels</strong> that start gentle and grow into real puzzles.</li>
-<li><strong>A Daily deal</strong>, the same for everyone, new every day.</li>
-<li><strong>Play a deal</strong> at the difficulty you choose, as often as you like.</li>
-<li><strong>Large, clear tiles</strong> made to be read easily on a phone or an iPad.</li>
-<li><strong>No countdown clock, no ads, no pop-ups.</strong> The clock counts up from your first tap and can be hidden.</li>
-<li>Bronze, silver and gold medals for those who like to chase a time.</li>
+<li><strong>220 more levels</strong> in four sets of 55: Classic, Harbour, Orchard and Evergreen, each from Easy to Grandmaster. Start at any difficulty. More packs are on the way.</li>
+<li><strong>Every past Daily deal</strong>, back to January 2026.</li>
+<li><strong>Eight more Themes</strong>, or make your own.</li>
 </ul>
+<p class="small">Everything in the free game stays free. Shared with your family through Family Sharing. Bought inside the app.</p>
+</div>
+<p><a class="get" data-c="page-app-tap-end" href="https://apps.apple.com/app/apple-store/id6844854321?pt=129542377&amp;ct=web-page&amp;mt=8"><img src="app-store-badge.svg" alt="Download on the App Store" width="162" height="54"></a></p>
 
 <h2>How to play</h2>
 <ul>
@@ -58,8 +103,8 @@ ol{padding-left:24px}ol li{margin-bottom:8px}
 <li>Each suit builds from the Ace upward. A suit's Next card goes straight home.</li>
 <li>Any other tile waits in your hand. The hand holds 4, and a held tile leaves by itself when its turn comes up.</li>
 <li>With a full hand you can still play any Next card.</li>
-<li>Buried tiles show their suit but hide their number.</li>
-<li>You get one undo per deal.</li>
+<li>Buried tiles show their suit but hide their number. In the hardest levels they hide their suit too.</li>
+<li>You get one undo per deal and up to three hints.</li>
 </ul>
 
 <h2 id="cards">Play it with a real deck of cards</h2>
@@ -80,10 +125,10 @@ ol{padding-left:24px}ol li{margin-bottom:8px}
 
 <h2>Help and privacy</h2>
 <p><a href="support.html">Support and common questions</a> · <a href="privacy.html">Privacy policy</a> · <a href="mailto:fourinhand.support@gmail.com">fourinhand.support@gmail.com</a></p>
-<p class="small">Made by an independent developer. Four in Hand is a trademark of its developer. Apple, iPhone, iPad and App Store are trademarks of Apple Inc.</p>
+<p class="small">Made by an independent developer. Four in Hand is a trademark of its developer. Apple, iPhone, iPad, iCloud and App Store are trademarks of Apple Inc.</p>
 </main>
 <script>
-// Counts this page's visits and its two button taps with GoatCounter: no cookies, no IP kept (see privacy.html).
+// Counts this page's visits and its button taps with GoatCounter: no cookies, no IP kept (see privacy.html).
 (function(){var C='https://fourinhand.goatcounter.com/count';function n(p,e){try{fetch(C+'?p='+encodeURIComponent(p)+(e?'&e=true':'')+'&rnd='+Math.random().toString(36).slice(2,8),{mode:'no-cors',credentials:'omit',keepalive:true,referrerPolicy:'no-referrer'});}catch(x){}}
 n('/four-in-hand/');document.addEventListener('click',function(ev){var a=ev.target.closest&&ev.target.closest('a[data-c]');if(a)n(a.getAttribute('data-c'),1);},true);})();
 </script>
